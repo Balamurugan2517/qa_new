@@ -16,7 +16,10 @@ from app.models.test import (
 
 
 def _catalogue_path() -> Path:
-    # apps/api/app/core/seed.py -> uwtp/packages/test-catalogue/catalogue.json
+    local_copy = Path(__file__).resolve().parent / "catalogue.json"
+    if local_copy.exists():
+        return local_copy
+    # Monorepo fallback: apps/api/app/core/seed.py -> uwtp/packages/test-catalogue/catalogue.json
     return Path(__file__).resolve().parents[4] / "packages" / "test-catalogue" / "catalogue.json"
 
 
