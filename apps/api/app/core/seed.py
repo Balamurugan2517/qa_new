@@ -15,12 +15,37 @@ from app.models.test import (
 )
 
 
+def _resolve_enum(enum_cls, raw_value: str):
+    if isinstance(raw_value, enum_cls):
+        return raw_value
+    val = str(raw_value).strip()
+    for member in enum_cls:
+        if member.value.lower() == val.lower() or member.name.lower() == val.lower():
+            return member
+    return enum_cls(val)
+
+
 def _catalogue_path() -> Path:
-    local_copy = Path(__file__).resolve().parent / "catalogue.json"
-    if local_copy.exists():
-        return local_copy
-    # Monorepo fallback: apps/api/app/core/seed.py -> uwtp/packages/test-catalogue/catalogue.json
-    return Path(__file__).resolve().parents[4] / "packages" / "test-catalogue" / "catalogue.json"
+    here = Path(__file__).resolve()
+    app_dir = here.parents[1]  # .../apps/api/app
+    candidates = [
+        app_dir / "data" / "catalogue.json",
+        here.parent / "catalogue.json",
+        app_dir.parent / "data" / "catalogue.json",
+    ]
+    # Monorepo fallback if running inside full repo tree
+    if len(here.parents) > 4:
+        candidates.append(
+            here.parents[4] / "packages" / "test-catalogue" / "catalogue.json"
+        )
+
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+
+    raise FileNotFoundError(
+        f"catalogue.json not found in any expected location: {[str(c) for c in candidates]}"
+    )
 
 
 def seed_database() -> None:
@@ -51,8 +76,8 @@ def seed_database() -> None:
 
         for item in items:
             num = item["checklist_number"]
-            category_enum = TestCategory(item["category"])
-            mode_enum = ExecutionMode(item["mode"])
+            category_enum = _resolve_enum(TestCategory, item["category"])
+            mode_enum = _resolve_enum(ExecutionMode, item["mode"])
             safety_meta = {
                 "code": item["code"],
                 "access_mode": item["access_mode"],
