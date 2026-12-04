@@ -1,20 +1,8 @@
 {
-  "version": 4,
-  "builds": [
-    {
-      "src": "package.json",
-      "use": "@vercel/next",
-      "config": {
-        "includeFiles": ["tsconfig.json"]
-      }
-    }
-  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "pages/api/**/*.{js,ts}": {
       "maxDuration": 30
     }
-  },
-  "env": {
-    "NEXT_PUBLIC_API_URL": "https://uwtp-api.vercel.app/api/v1"
   }
 }
