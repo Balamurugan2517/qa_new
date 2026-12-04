@@ -3,6 +3,21 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 import os
 
+try:
+    from opentelemetry import _logs as _otel_logs
+
+    _orig_get_logger = _otel_logs.get_logger
+
+    def _safe_get_logger(*args, **kwargs):
+        try:
+            return _orig_get_logger(*args, **kwargs)
+        except TypeError:
+            return _orig_get_logger(args[0]) if args else _orig_get_logger("app")
+
+    _otel_logs.get_logger = _safe_get_logger
+except Exception:
+    pass
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
