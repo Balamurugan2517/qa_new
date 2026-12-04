@@ -1,5 +1,6 @@
 """Database session configuration supporting Neon PostgreSQL and local SQLite."""
 from sqlalchemy import create_engine
+from sqlalchemy.exc import IntegrityError, ProgrammingError
 from sqlalchemy.orm import scoped_session, sessionmaker
 
 from app.core.config import settings
@@ -33,6 +34,13 @@ def get_db():
 
 
 def init_db():
-    """Initialize database - create tables."""
+    """Initialize database - create tables safely across concurrent cold starts."""
     from app.models import Base
-    Base.metadata.create_all(bind=engine)
+
+    try:
+        Base.metadata.create_all(bind=engine, checkfirst=True)
+    except (IntegrityError, ProgrammingError) as exc:
+        error_msg = str(exc).lower()
+        if "already exists" in error_msg or "duplicate key value" in error_msg:
+            return
+        raise
