@@ -1,0 +1,33 @@
+{
+  "name": "universal-website-testing-platform",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "cd apps/web && next dev",
+    "build": "npm run build:web",
+    "build:web": "cd apps/web && next build",
+    "start": "npm run start:web",
+    "start:web": "cd apps/web && next start"
+  },
+  "dependencies": {
+    "@radix-ui/react-avatar": "^1.3.1",
+    "@radix-ui/react-slot": "^1.5.0",
+    "framer-motion": "^15.0.1",
+    "lucide-react": "^0.507.0",
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-icons": "^5.7.0",
+    "sonner": "^2.0.8"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.7.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "postcss": "^8.5.34",
+    "tailwind-merge": "^3.7.3"
+  }
+}

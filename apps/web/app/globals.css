@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 33% 98%;
+    --foreground: 224 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 45% 12%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 25% 93%;
+    --secondary-foreground: 224 45% 18%;
+    --muted: 225 22% 94%;
+    --muted-foreground: 220 15% 44%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 350 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 20% 89%;
+    --input: 224 20% 86%;
+    --ring: 243 75% 59%;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 226 35% 9%;
+    --foreground: 220 30% 96%;
+    --card: 226 32% 13%;
+    --card-foreground: 220 30% 96%;
+    --primary: 243 85% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 226 25% 19%;
+    --secondary-foreground: 220 30% 92%;
+    --muted: 226 25% 18%;
+    --muted-foreground: 220 16% 68%;
+    --accent: 265 85% 66%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 350 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 226 24% 22%;
+    --input: 226 24% 24%;
+    --ring: 243 85% 67%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.08), transparent 34%),
+      radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.07), transparent 32%),
+      radial-gradient(circle at 82% 88%, rgba(236, 72, 153, 0.06), transparent 36%);
+    background-attachment: fixed;
+  }
+}

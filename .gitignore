@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+*.lock
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Build output
+.next/
+dist/
+build/
+out/
+
+# Local databases & evidence storage
+*.db
+*.sqlite
+*.sqlite3
+evidence_storage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
